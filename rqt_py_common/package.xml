@@ -26,6 +26,11 @@
 
   <depend>qtbase5-dev</depend>
   <depend>rclpy</depend>
+  <!-- message_helpers.get_message_class() delegates action-implicit topic
+       types (e.g. "<pkg>/action/<Action>_FeedbackMessage") to
+       rosidl_runtime_py's own namespaced-type importer, which already knows
+       their Impl.FeedbackMessage nesting; see ros-visualization/rqt#288 -->
+  <depend>rosidl_runtime_py</depend>
 
   <exec_depend version_gte="0.3.4">python_qt_binding</exec_depend>
   <exec_depend>qt_gui</exec_depend>
