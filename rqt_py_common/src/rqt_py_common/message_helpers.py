@@ -36,6 +36,8 @@ from ament_index_python import get_resources
 
 from rclpy import logging
 
+from rosidl_runtime_py.utilities import get_message as _get_message_by_namespaced_type
+
 MSG_MODE = 'msg'
 SRV_MODE = 'srv'
 ACTION_MODE = 'action'
@@ -303,7 +305,24 @@ def get_message_class(message_type):
 
     logger = logging.get_logger('get_message_class')
 
-    class_val = _get_rosidl_class_helper(message_type, MSG_MODE, logger)
+    # Action-implicit topics (e.g. "<pkg>/action/<Action>_FeedbackMessage" on
+    # ".../_action/feedback") are 3-part type strings namespaced under
+    # "action", not "msg", so _get_rosidl_class_helper() rejects them as a
+    # mode mismatch ("Malformed msg message_type"). Worse, the actual class
+    # for a "_FeedbackMessage" type isn't even re-exported from "<pkg>.action"
+    # the way _get_rosidl_class_helper()'s plain import+getattr expects -- it
+    # lives nested as "<Action>.Impl.FeedbackMessage". rosidl_runtime_py's own
+    # import helper already knows this nesting, so delegate to it for action
+    # types instead of reimplementing it here. See ros-visualization/rqt#288.
+    message_info = message_type.split('/')
+    if len(message_info) == 3 and message_info[1] == ACTION_MODE:
+        try:
+            class_val = _get_message_by_namespaced_type(message_type)
+        except (ImportError, AttributeError, ValueError) as e:
+            logger.info('Failed to load class: {} ({})'.format(message_type, e))
+            class_val = None
+    else:
+        class_val = _get_rosidl_class_helper(message_type, MSG_MODE, logger)
 
     if class_val is not None:
         _message_class_cache[message_type] = class_val
