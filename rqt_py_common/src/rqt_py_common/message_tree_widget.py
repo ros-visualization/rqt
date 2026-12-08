@@ -95,7 +95,11 @@ class MessageTreeWidget(QTreeView):
         def recursive_set_expanded(index):
             if index != QModelIndex():
                 self.setExpanded(index, expanded)
-                recursive_set_expanded(index.child(0, 0))
+                # QModelIndex.child() doesn't exist in Qt 6, and only gave the first child:
+                # go through all the children
+                model = index.model()
+                for row in range(model.rowCount(index)):
+                    recursive_set_expanded(model.index(row, 0, index))
         for index in self.selectedIndexes():
             recursive_set_expanded(index)
 
