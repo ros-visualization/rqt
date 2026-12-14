@@ -56,9 +56,25 @@ class TestMessageHelpers(unittest.TestCase):  # noqa: D101
         self.assertEqual(text, expected_text)
 
         text = get_message_text_from_class(Val)
-        expected_text1 = 'float64[5] floats\n'  # .msg based type name
-        expected_text2 = 'double[5] floats\n'  # .idl based type name
-        self.assertTrue(text in (expected_text1, expected_text2))
+        self.assertEqual(text, 'float64[5] floats\n')
+
+    def test_get_msg_type_name(self):  # noqa: D102
+        from rqt_py_common.message_helpers import get_msg_type_name
+        for idl_name, msg_name in [
+            ('double', 'float64'),
+            ('float', 'float32'),
+            ('boolean', 'bool'),
+            ('octet', 'byte'),
+            ('int32', 'int32'),
+            ('float32', 'float32'),
+            ('string', 'string'),
+            ('double[9]', 'float64[9]'),
+            ('sequence<double>', 'sequence<float64>'),
+            ('sequence<boolean, 3>', 'sequence<bool, 3>'),
+            ('geometry_msgs/Point', 'geometry_msgs/Point'),
+            ('sequence<double_msgs/Float>', 'sequence<double_msgs/Float>'),
+        ]:
+            self.assertEqual(get_msg_type_name(idl_name), msg_name)
 
     def test_get_service_text_from_class(self):  # noqa: D102
         from rqt_py_common.message_helpers import get_service_text_from_class

@@ -32,6 +32,7 @@
 import functools
 import importlib
 import os
+import re
 
 from ament_index_python import get_package_share_directory
 from ament_index_python import get_resource
@@ -340,11 +341,37 @@ def get_action_class(action_type):
     return class_val
 
 
+# The IDL names of the basic types that have another name in .msg files
+_IDL_TO_MSG_TYPE_NAMES = {
+    'boolean': 'bool',
+    'octet': 'byte',
+    'float': 'float32',
+    'double': 'float64',
+}
+# One of these names, alone or in an array like double[9] or sequence<double>,
+# but not as a part of another name, like float32 or my_msgs/double
+_IDL_TYPE_NAME_RE = re.compile(r'(?<![\w/])(boolean|octet|float|double)(?![\w/])')
+
+
+def get_msg_type_name(type_name):
+    """
+    Get the name of a field type as in a .msg file, from its IDL name.
+
+    The Python classes of the messages give the IDL names of the types, like ``double``.
+    This gives the name used in .msg files and by ``ros2 interface show``, like ``float64``.
+    It also works for arrays and sequences: ``sequence<double>`` gives ``sequence<float64>``.
+
+    :param type_name: The IDL name of the type, like ``double[9]``.
+    :return: The name of the type in .msg files, like ``float64[9]``.
+    """
+    return _IDL_TYPE_NAME_RE.sub(lambda match: _IDL_TO_MSG_TYPE_NAMES[match.group(1)], type_name)
+
+
 def get_message_text_from_class(msg_class):
     """Get a string representation of the message class."""
     msg_slot_dict = msg_class.get_fields_and_field_types()
     return ''.join(
-        [f'{slot_type} {slot_name}\n' for
+        [f'{get_msg_type_name(slot_type)} {slot_name}\n' for
             slot_name, slot_type in msg_slot_dict.items()])
 
 
@@ -353,11 +380,11 @@ def get_service_text_from_class(srv_class):
     srv_slot_dict_req = srv_class.Request.get_fields_and_field_types()
     srv_slot_dict_res = srv_class.Response.get_fields_and_field_types()
     srv_txt = [
-        f'{slot_type} {slot_name}\n' for
+        f'{get_msg_type_name(slot_type)} {slot_name}\n' for
         slot_name, slot_type in srv_slot_dict_req.items()]
     srv_txt.extend(['---\n'])
     srv_txt.extend([
-        f'{slot_type} {slot_name}\n' for
+        f'{get_msg_type_name(slot_type)} {slot_name}\n' for
         slot_name, slot_type in srv_slot_dict_res.items()])
     return ''.join(srv_txt)
 
@@ -368,15 +395,15 @@ def get_action_text_from_class(action_class):
     action_slot_dict_res = action_class.Result.get_fields_and_field_types()
     action_slot_dict_feedback = action_class.Feedback.get_fields_and_field_types()
     action_txt = [
-        f'{slot_type} {slot_name}\n' for
+        f'{get_msg_type_name(slot_type)} {slot_name}\n' for
         slot_name, slot_type in action_slot_dict_goal.items()]
     action_txt.extend(['---\n'])
     action_txt.extend([
-        f'{slot_type} {slot_name}\n' for
+        f'{get_msg_type_name(slot_type)} {slot_name}\n' for
         slot_name, slot_type in action_slot_dict_res.items()])
     action_txt.extend(['---\n'])
     action_txt.extend([
-        f'{slot_type} {slot_name}\n' for
+        f'{get_msg_type_name(slot_type)} {slot_name}\n' for
         slot_name, slot_type in action_slot_dict_feedback.items()])
     return ''.join(action_txt)
 
@@ -388,7 +415,7 @@ def _get_constant_type_name(constant_type):
     from rosidl_parser.definition import BasicType
 
     if isinstance(constant_type, BasicType):
-        return constant_type.typename
+        return get_msg_type_name(constant_type.typename)
     # The parser gives string constants a bounded type whose maximum size is the
     # length of the value, so the bound is not part of the declared type
     if isinstance(constant_type, AbstractWString):
