@@ -37,8 +37,9 @@ class Plugin(Base):
 
     User-defined plugins may either subclass `rqt_gui_py.plugin.Plugin` or according to duck typing
     implement only the needed methods.
-    A plugin must not call rospy.init_node() as this is performed once by the framework.
-    The name of the ROS node consists of the prefix "rqt_gui_py_node_" and the process id.
+    A plugin must not create a node or call rclpy.init(), as this is done once by the framework.
+    The node is available as ``context.node``; its name consists of the prefix
+    ``rqt_gui_py_node_`` and the process id.
     """
 
     def __init__(self, context):
