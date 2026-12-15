@@ -101,25 +101,30 @@ class TestMessageHelpers(unittest.TestCase):  # noqa: D101
 
     def test_get_message_constants_types_from_idl(self):  # noqa: D102
         import os
+        import pathlib
+        import tempfile
         from unittest import mock
 
+        from rosidl_adapter.msg import convert_msg_to_idl
         from rqt_py_common import message_helpers
-        import rqt_py_common_test_interfaces
         from rqt_py_common_test_interfaces.msg import Constants
-        # The test interfaces are not installed, so the share directory is replaced by the
-        # directory where rosidl_adapter generates their IDL files in the build tree
-        build_directory = os.path.dirname(os.path.dirname(os.path.dirname(
-            os.path.abspath(rqt_py_common_test_interfaces.__file__))))
-        idl_directory = os.path.join(
-            build_directory, 'rosidl_adapter', 'rqt_py_common_test_interfaces')
-        self.assertTrue(os.path.isfile(os.path.join(idl_directory, 'msg', 'Constants.idl')))
-        message_helpers._get_constant_types.cache_clear()
-        try:
-            with mock.patch.object(
-                    message_helpers, 'get_package_share_directory', return_value=idl_directory):
-                constants = message_helpers.get_message_constants_from_class(Constants)
-        finally:
+        # The test interfaces are not installed, so the share directory is replaced by a
+        # temporary one with the IDL file generated from the message next to this test
+        test_directory = pathlib.Path(os.path.dirname(os.path.abspath(__file__)))
+        with tempfile.TemporaryDirectory() as idl_directory:
+            msg_directory = pathlib.Path(idl_directory) / 'msg'
+            msg_directory.mkdir()
+            convert_msg_to_idl(
+                test_directory, 'rqt_py_common_test_interfaces', pathlib.Path('msg/Constants.msg'),
+                msg_directory)
             message_helpers._get_constant_types.cache_clear()
+            try:
+                with mock.patch.object(
+                        message_helpers, 'get_package_share_directory',
+                        return_value=idl_directory):
+                    constants = message_helpers.get_message_constants_from_class(Constants)
+            finally:
+                message_helpers._get_constant_types.cache_clear()
         self.assertEqual(
             constants,
             [('int8', 'INT8_CONST', -5), ('string', 'STRING_CONST', 'hello')])
