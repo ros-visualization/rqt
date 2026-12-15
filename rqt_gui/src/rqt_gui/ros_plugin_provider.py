@@ -55,7 +55,7 @@ class RosPluginProvider(PluginProvider):
         """
         Discover the plugins.
 
-        The information of the `PluginDescriptor`s are extracted from the plugin manifests.
+        The information of the ``PluginDescriptor`` objects is extracted from the plugin manifests.
         """
         # search for plugins
         plugin_descriptors = []
