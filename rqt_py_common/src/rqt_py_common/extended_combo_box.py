@@ -36,6 +36,7 @@ from python_qt_binding.QtWidgets import QComboBox, QCompleter
 
 
 class ExtendedComboBox(QComboBox):
+    #: Signal to replace the items of the combo box with a list of strings.
     setItems = Signal(list)
 
     def __init__(self, parent=None):
