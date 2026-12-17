@@ -36,7 +36,7 @@
 #include <QApplication>
 
 #include <pluginlib/class_list_macros.hpp>
-#include <rqt_gui_cpp/plugin.hpp>
+#include <rqt_gui_cpp/plugin.h>
 
 namespace test_rqt_gui_cpp
 {

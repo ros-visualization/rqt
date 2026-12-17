@@ -55,22 +55,8 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
   Qt5::Widgets
 )
 
-<<<<<<< HEAD
-=======
 if(BUILD_TESTING)
   find_package(ament_cmake_pytest REQUIRED)
-  find_package(ament_lint_auto REQUIRED)
-  ament_lint_auto_find_test_dependencies()
-
-  find_package(ament_cmake_gtest REQUIRED)
-  ament_add_gtest(test_plugin test/test_plugin.cpp)
-  if(TARGET test_plugin)
-    target_link_libraries(test_plugin
-      ${PROJECT_NAME}
-      rclcpp::rclcpp
-      Qt6::Widgets
-    )
-  endif()
 
   add_library(test_plugin_ros SHARED ./test/test_plugin_ros.cpp)
   target_link_libraries(test_plugin_ros ${PROJECT_NAME})
@@ -102,7 +88,6 @@ if(BUILD_TESTING)
   )
 endif()
 
->>>>>>> 23d5d4c (Fix passing ROS args to plugins (both C++ and Python) (#372))
 install(
   TARGETS ${PROJECT_NAME}
   EXPORT export_${PROJECT_NAME}
