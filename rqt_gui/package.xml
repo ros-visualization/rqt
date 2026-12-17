@@ -6,7 +6,7 @@
   <maintainer email="dharini@openrobotics.org">Dharini Dutia</maintainer>
 
   <license>BSD</license>
-  <url type="website">http://ros.org/wiki/rqt_gui</url>
+  <url type="website">https://docs.ros.org/en/rolling/p/rqt_gui/</url>
   <url type="repository">https://github.com/ros-visualization/rqt</url>
   <url type="bugtracker">https://github.com/ros-visualization/rqt/issues</url>
 
@@ -29,5 +29,6 @@
 
   <export>
     <build_type>ament_python</build_type>
+    <rosdoc2>rosdoc2.yaml</rosdoc2>
   </export>
 </package>
