@@ -46,7 +46,7 @@ import time
 
 import pytest
 
-from python_qt_binding.QtCore import QTimer
+from python_qt_binding.QtCore import QSettings, QTimer
 from python_qt_binding.QtWidgets import QApplication, QMainWindow
 
 from qt_gui.plugin_manager import PluginManager
@@ -260,7 +260,11 @@ def _test_cb_runtime_plugins_get_ros_params(app: QApplication, main_window: QMai
 
 
 def _run_in_process(test_cb, argv, config_dir, queue):
+    # Keep Qt from reading the configuration of the user running the tests.
     os.environ['XDG_CONFIG_HOME'] = config_dir
+    # QSettings ignores XDG_CONFIG_HOME on Windows, so explicitly redirect the rqt settings
+    # file. Otherwise the plugins running at exit are restored by the next run.
+    QSettings.setPath(QSettings.Format.IniFormat, QSettings.Scope.UserScope, config_dir)
     os.environ['QT_QPA_PLATFORM'] = 'offscreen'
     main = MainClass(test_cb, filename=os.path.abspath(__file__))
     ret = main.main(argv=[os.path.abspath(__file__)] + argv)
