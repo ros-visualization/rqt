@@ -47,7 +47,6 @@ if(APPLE)
   set_target_properties(${PROJECT_NAME} PROPERTIES LINK_FLAGS "-undefined dynamic_lookup")
 endif()
 
-<<<<<<< HEAD
 ament_target_dependencies(${PROJECT_NAME}
   rclcpp
   Qt5Widgets
@@ -55,32 +54,9 @@ ament_target_dependencies(${PROJECT_NAME}
   rclcpp
   qt_gui_cpp
   qt_gui)
-=======
-target_link_libraries(${PROJECT_NAME} PUBLIC
-  qt_gui_cpp::qt_gui_cpp
-  rclcpp::rclcpp
-)
-
-target_link_libraries(${PROJECT_NAME} PRIVATE
-  ament_cmake_ros_core::ament_ros_defaults
-  pluginlib::pluginlib
-  Qt6::Widgets
-)
 
 if(BUILD_TESTING)
   find_package(ament_cmake_pytest REQUIRED)
-  find_package(ament_lint_auto REQUIRED)
-  ament_lint_auto_find_test_dependencies()
-
-  find_package(ament_cmake_gtest REQUIRED)
-  ament_add_gtest(test_plugin test/test_plugin.cpp)
-  if(TARGET test_plugin)
-    target_link_libraries(test_plugin
-      ${PROJECT_NAME}
-      rclcpp::rclcpp
-      Qt6::Widgets
-    )
-  endif()
 
   add_library(test_plugin_ros SHARED ./test/test_plugin_ros.cpp)
   target_link_libraries(test_plugin_ros ${PROJECT_NAME})
@@ -111,7 +87,6 @@ if(BUILD_TESTING)
     TIMEOUT 120
   )
 endif()
->>>>>>> 23d5d4c (Fix passing ROS args to plugins (both C++ and Python) (#372))
 
 install(
   TARGETS ${PROJECT_NAME}

@@ -46,7 +46,8 @@ PLUGIN_XMLs = [BASE_DIR / 'test_plugins.xml']
 
 def pytest_configure(config):
     # Get the path to the text file in the same directory as conftest.py
-    mock_dir: Path = config.cache.mkdir('test_rqt_gui_py')
+    # Humble uses pytest 6, which does not have Cache.mkdir() yet
+    mock_dir = Path(config.cache.makedir('test_rqt_gui_py'))
 
     # This code reflects what pluginlib_enable_plugin_testing from pluginlib does:
     # It prepares a fake directory and file structure that is appended to the current

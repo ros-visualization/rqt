@@ -70,14 +70,10 @@ the <b>Plugins</b> menu.</p>
 
     def create_application(self, argv):
         from python_qt_binding.QtGui import QIcon
-<<<<<<< HEAD
         app = super(Main, self).create_application(argv)
-=======
-        app = super().create_application(argv)
         if self._ros_init_argv is not None:
             # Pass ROS CLI args to RQt plugins' rclpy.init() and rclcpp::init()
             app.setProperty('__ros_init_argv', self._ros_init_argv)
->>>>>>> 23d5d4c (Fix passing ROS args to plugins (both C++ and Python) (#372))
         rqt_gui_path = get_package_path('rqt_gui')
         logo = os.path.join(rqt_gui_path, 'share', 'rqt_gui', 'resource', 'rqt.png')
         icon = QIcon(logo)
