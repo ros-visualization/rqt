@@ -1,7 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 project(rqt_py_common)
 
-# Load catkin and all dependencies required for this package
 find_package(ament_cmake REQUIRED)
 find_package(ament_cmake_python REQUIRED)
 

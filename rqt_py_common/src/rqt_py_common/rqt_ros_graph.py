@@ -44,30 +44,28 @@ class RqtRosGraph(object):
 
         Partial means that this method returns names under current level.
 
-        Ex. Consider a tree like this:
+        Ex. Consider a tree like this::
 
-        Root
-         |--TopitemA
-         |    |--1
-         |      |--2
-         |        |--3
-         |          |--4
-         |          |--5
-         |            |--6
-         |            |--7
-         |--TopitemB
+            Root
+             |--TopitemA
+             |    |--1
+             |      |--2
+             |        |--3
+             |          |--4
+             |          |--5
+             |            |--6
+             |            |--7
+             |--TopitemB
 
-        Re-formatted in GRN (omitting root):
+        Re-formatted in GRN (omitting root)::
 
-          TopitemA/1/2/3/4
-          TopitemA/1/2/3/5/6
-          TopitemA/1/2/3/5/7
-          TopitemB
+              TopitemA/1/2/3/4
+              TopitemA/1/2/3/5/6
+              TopitemA/1/2/3/5/7
+              TopitemB
 
-         Might not be obvious from tree representation but there are 4 nodes as
-         GRN form suggests.
-
-         (doc from here TBD)
+        Might not be obvious from tree representation but there are 4 nodes as
+        GRN form suggests.
 
         :type model_index: QModelIndex
         :type grn_prev: str

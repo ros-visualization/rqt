@@ -3,9 +3,6 @@
   <version>2.0.5</version>
   <description>
     rqt_py_common provides common functionality for rqt plugins written in Python.
-    Despite no plugin is provided, this package is part of the rqt_common_plugins
-    repository to keep refactoring generic functionality from these common plugins
-    into this package as easy as possible.
 
     Functionality included in this package should cover generic ROS concepts and
     should not introduce any special dependencies beside "ros_base".
@@ -14,9 +11,9 @@
   <maintainer email="dharini@openrobotics.org">Dharini Dutia</maintainer>
 
   <license>BSD</license>
-  <url type="website">http://ros.org/wiki/rqt_py_common</url>
-  <url type="repository">https://github.com/ros-visualization/rqt_common_plugins</url>
-  <url type="bugtracker">https://github.com/ros-visualization/rqt_common_plugins/issues</url>
+  <url type="website">https://docs.ros.org/en/rolling/p/rqt_py_common/</url>
+  <url type="repository">https://github.com/ros-visualization/rqt</url>
+  <url type="bugtracker">https://github.com/ros-visualization/rqt/issues</url>
 
   <author>Dirk Thomas</author>
   <author email="scholz@sim.tu-darmstadt.de">Dorian Scholz</author>
@@ -42,5 +39,6 @@
   <export>
     <build_type>ament_cmake</build_type>
     <architecture_independent/>
+    <rosdoc2>rosdoc2.yaml</rosdoc2>
   </export>
 </package>
