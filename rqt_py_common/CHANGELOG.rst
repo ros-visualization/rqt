@@ -2,8 +2,8 @@
 Changelog for package rqt_py_common
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+2.1.0 (2026-12-23)
+------------------
 * Add rosdoc2 documentation for rqt_py_common (`#382 <https://github.com/ros-visualization/rqt/issues/382>`_)
   Add an overview and the rosdoc2 config, point the website, repository
   and bugtracker URLs to the right places, and fix docstrings that broke

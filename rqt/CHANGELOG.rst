@@ -2,8 +2,8 @@
 Changelog for package rqt
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+2.1.0 (2026-12-23)
+------------------
 * Add rosdoc2 documentation for rqt (`#378 <https://github.com/ros-visualization/rqt/issues/378>`_)
   Add an overview of the rqt packages, a README for the repository, the
   rosdoc2 config, and point the website URL to docs.ros.org.

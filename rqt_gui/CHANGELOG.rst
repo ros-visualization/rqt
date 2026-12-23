@@ -1,8 +1,8 @@
 Changelog for package rqt_gui
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+2.1.0 (2026-12-23)
+------------------
 * Add user guide and tutorials for rqt_gui (`#379 <https://github.com/ros-visualization/rqt/issues/379>`_)
   Add a user guide (main window, title bar, perspectives and command line
   options) and three tutorials, verified step by step, with screenshots

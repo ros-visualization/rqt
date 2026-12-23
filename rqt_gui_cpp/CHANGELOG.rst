@@ -2,8 +2,8 @@
 Changelog for package rqt_gui_cpp
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+2.1.0 (2026-12-23)
+------------------
 * Isolate the rqt settings file in the rqt_gui tests on Windows (`#387 <https://github.com/ros-visualization/rqt/issues/387>`_)
   The rqt_gui_py and rqt_gui_cpp tests point XDG_CONFIG_HOME at a
   temporary directory so that each run starts without saved settings.
