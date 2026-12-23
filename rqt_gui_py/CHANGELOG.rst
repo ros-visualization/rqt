@@ -2,6 +2,28 @@
 Changelog for package rqt_gui_py
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Isolate the rqt settings file in the rqt_gui tests on Windows (`#387 <https://github.com/ros-visualization/rqt/issues/387>`_)
+  The rqt_gui_py and rqt_gui_cpp tests point XDG_CONFIG_HOME at a
+  temporary directory so that each run starts without saved settings.
+  QSettings ignores XDG_CONFIG_HOME on Windows, so all runs there shared
+  one settings file. The plugins loaded by
+  _test_cb_runtime_plugins_get_ros_params were saved at exit and restored
+  by the next run, which made the test fail with "loaded early by rqt_gui"
+  when it was run more than once, as the repeated nightly jobs do.
+  Explicitly redirect the QSettings path to the temporary directory.
+  Co-authored-by: Claude Fable 5.2 <noreply@anthropic.com>
+* Add a tutorial to write a Python rqt plugin (`#381 <https://github.com/ros-visualization/rqt/issues/381>`_)
+  Add a step-by-step tutorial to write, install and run a Python plugin,
+  verified by running it, with a diagram of the plugin discovery. Add the
+  rosdoc2 config, point the website URL to docs.ros.org, remove the ROS 1
+  mainpage and references, and fix a docstring.
+  Claude-Session: https://claude.ai/code/session_01TwQfZpRn7cjY66P7jMGHwb
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Fix passing ROS args to plugins (both C++ and Python) (`#372 <https://github.com/ros-visualization/rqt/issues/372>`_)
+* Contributors: Alejandro Hernández Cordero, Chris Lalancette, Martin Pecka
+
 2.0.5 (2026-10-22)
 ------------------
 

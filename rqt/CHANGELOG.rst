@@ -2,6 +2,15 @@
 Changelog for package rqt
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Add rosdoc2 documentation for rqt (`#378 <https://github.com/ros-visualization/rqt/issues/378>`_)
+  Add an overview of the rqt packages, a README for the repository, the
+  rosdoc2 config, and point the website URL to docs.ros.org.
+  Claude-Session: https://claude.ai/code/session_01TwQfZpRn7cjY66P7jMGHwb
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Alejandro Hernández Cordero
+
 2.0.5 (2026-10-22)
 ------------------
 

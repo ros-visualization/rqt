@@ -1,6 +1,19 @@
 Changelog for package rqt_gui
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Add user guide and tutorials for rqt_gui (`#379 <https://github.com/ros-visualization/rqt/issues/379>`_)
+  Add a user guide (main window, title bar, perspectives and command line
+  options) and three tutorials, verified step by step, with screenshots
+  and an architecture diagram. Add the rosdoc2 config and a README, point
+  the website URL to docs.ros.org, remove the ROS 1 mainpage and fix a
+  docstring.
+  Claude-Session: https://claude.ai/code/session_01TwQfZpRn7cjY66P7jMGHwb
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Fix passing ROS args to plugins (both C++ and Python) (`#372 <https://github.com/ros-visualization/rqt/issues/372>`_)
+* Contributors: Alejandro Hernández Cordero, Martin Pecka
+
 2.0.5 (2026-10-22)
 ------------------
 

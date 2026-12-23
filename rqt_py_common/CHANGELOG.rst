@@ -2,6 +2,30 @@
 Changelog for package rqt_py_common
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Add rosdoc2 documentation for rqt_py_common (`#382 <https://github.com/ros-visualization/rqt/issues/382>`_)
+  Add an overview and the rosdoc2 config, point the website, repository
+  and bugtracker URLs to the right places, and fix docstrings that broke
+  the API reference.
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* rqt_py_common: generate the Constants IDL in the test instead of reading the build tree (`#383 <https://github.com/ros-visualization/rqt/issues/383>`_)
+  test_get_message_constants_types_from_idl found the IDL through
+  rqt_py_common_test_interfaces.__file_\_ and the colcon build-tree layout. Generate it
+  from test/msg/Constants.msg with rosidl_adapter into a temporary share directory, so
+  the test does not depend on how the test interfaces are built.
+* Use the .msg names of the types in the message text (`#374 <https://github.com/ros-visualization/rqt/issues/374>`_)
+  The Python classes give the IDL names, like double for float64. Add
+  get_msg_type_name() and use it in the text of messages, services and
+  actions, and in the types of the constants.
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Fix Expand Selected in MessageTreeWidget (`#375 <https://github.com/ros-visualization/rqt/issues/375>`_)
+  QModelIndex.child() doesn't exist in Qt 6, and it only expanded the
+  first child of each level: go through all the children.
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Add get_message_constants_from_class to message_helpers (`#371 <https://github.com/ros-visualization/rqt/issues/371>`_)
+* Contributors: Alejandro Hernández Cordero, Isaac, Michael Carroll
+
 2.0.5 (2026-10-22)
 ------------------
 * Added missing depencencies to package.xml (`#370 <https://github.com/ros-visualization/rqt/issues/370>`_)
